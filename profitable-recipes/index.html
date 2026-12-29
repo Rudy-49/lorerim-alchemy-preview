@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/lorerim-alchemy-preview/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#101315" />
+    <!-- Paint the saved sky before the module graph and styles arrive. -->
+    <style>html{background-color:#101315}html[data-theme=light]{background-color:#e7e6dc}</style>
+    <script>
+      try {
+        const { appearance } = JSON.parse(localStorage.getItem('lorerim.ui.presentation.v1') || '{}')
+        if (appearance === 'light' || (appearance === 'system' && matchMedia('(prefers-color-scheme: light)').matches)) {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#e7e6dc'
+        }
+      } catch {}
+    </script>
+    <title>LoreRim Alchemy</title>
+    <script type="module" crossorigin src="/lorerim-alchemy-preview/assets/index-CLKnpMmR.js"></script>
+    <link rel="stylesheet" crossorigin href="/lorerim-alchemy-preview/assets/index-CEmIr8cJ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
