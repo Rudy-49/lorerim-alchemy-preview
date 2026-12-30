@@ -12,7 +12,10 @@
     <style>html{background-color:#101315}html[data-theme=light]{background-color:#e7e6dc}</style>
     <script>
       try {
-        const { appearance } = JSON.parse(localStorage.getItem('lorerim.ui.presentation.v1') || '{}')
+        const base = '/lorerim-alchemy-preview/'
+        const mount = base === '/lorerim-alchemy-preview/' ? 'preview' :
+          base === '/' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ? 'development' : 'production-' + base
+        const { appearance } = JSON.parse(localStorage.getItem('lorerim:' + mount + ':lorerim.ui.presentation.v1') || '{}')
         if (appearance === 'light' || (appearance === 'system' && matchMedia('(prefers-color-scheme: light)').matches)) {
           document.documentElement.dataset.theme = 'light'
           document.querySelector('meta[name="theme-color"]').content = '#e7e6dc'
@@ -20,8 +23,8 @@
       } catch {}
     </script>
     <title>LoreRim Alchemy</title>
-    <script type="module" crossorigin src="/lorerim-alchemy-preview/assets/index-CLKnpMmR.js"></script>
-    <link rel="stylesheet" crossorigin href="/lorerim-alchemy-preview/assets/index-CEmIr8cJ.css">
+    <script type="module" crossorigin src="/lorerim-alchemy-preview/assets/index-BFYOZEbG.js"></script>
+    <link rel="stylesheet" crossorigin href="/lorerim-alchemy-preview/assets/index-BlnO7A_u.css">
   </head>
   <body>
     <div id="root"></div>
